@@ -59,6 +59,9 @@ def _discover(project: Project) -> list[Path]:
     return found
 
 
+GD_HEADER_END_RE = re.compile(r"\)\s*(?:->\s*[^:]+)?\s*:\s*$")
+
+
 def _gd_functions(lines: list[str]) -> list[tuple[str, int, list[str]]]:
     """Top-level GDScript functions: (name, 1-based line, body lines)."""
     funcs = []
@@ -66,8 +69,11 @@ def _gd_functions(lines: list[str]) -> list[tuple[str, int, list[str]]]:
         match = GD_FUNC_RE.match(line)
         if not match:
             continue
+        header_end = index
+        while header_end < len(lines) and not GD_HEADER_END_RE.search(lines[header_end].rstrip()):
+            header_end += 1
         body = []
-        for following in lines[index + 1:]:
+        for following in lines[header_end + 1:]:
             if following.startswith((" ", "\t")) or not following.strip() or following.lstrip().startswith("#"):
                 body.append(following)
                 continue

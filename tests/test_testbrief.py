@@ -134,7 +134,12 @@ class AuditTest(ProjectCase):
             "\tassert_bool(true).is_true()\n\n"
             "@warning_ignore(\"unused_parameter\")\n"
             "func test_skip(do_skip := true) -> void:\n"
-            "\tassert_bool(true).is_true()\n"
+            "\tassert_bool(true).is_true()\n\n"
+            "func test_multiline(\n"
+            "\tfirst := 1,\n"
+            "\tsecond := 2\n"
+            ") -> void:\n"
+            "\tassert_int(first + second).is_equal(3)\n"
         )
         findings = audit.audit(self.project)
         rules = {finding["rule"] for finding in findings}
