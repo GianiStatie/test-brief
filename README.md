@@ -151,7 +151,7 @@ shrinks.
 Vendor it as a git submodule and call the wrapper:
 
 ```bash
-git submodule add git@github.com:GianiStatie/test-brief.git tools/vendor/test-brief
+git submodule add https://github.com/GianiStatie/test-brief.git tools/vendor/test-brief
 tools/vendor/test-brief/bin/test-brief init --packs godot
 ```
 
