@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "test-brief"
+version = "0.1.0"
+description = "A test policy, baseline workflow, platform packs and small CLI for projects worked on with an agent."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+test-brief = "testbrief.cli:main"
+
+[tool.setuptools]
+packages = ["testbrief"]
+
+[tool.setuptools.package-data]
+testbrief = ["method/*.md", "packs/*.md", "skills/*/*.md", "templates/*"]
