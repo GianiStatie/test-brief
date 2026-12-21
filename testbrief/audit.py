@@ -86,6 +86,10 @@ def _scan_gd(rel: str, text: str) -> list[dict]:
     lines = text.splitlines()
     findings = []
     funcs = _gd_functions(lines)
+    helper_asserts = {
+        name for name, _, body in funcs
+        if not name.startswith("test_") and GD_ASSERT_RE.search("\n".join(body))
+    }
     has_legacy_run = False
     seen = {}
     for name, line_no, body in funcs:
@@ -98,7 +102,11 @@ def _scan_gd(rel: str, text: str) -> list[dict]:
                 findings.append(_finding(rel, line_no, "duplicate-test-name", "first at line %d" % seen[name]))
             else:
                 seen[name] = line_no
-            if not GD_ASSERT_RE.search(body_text):
+            delegated = any(
+                re.search(r"\b%s\s*\(" % re.escape(helper), body_text)
+                for helper in helper_asserts
+            )
+            if not GD_ASSERT_RE.search(body_text) and not delegated:
                 findings.append(_finding(rel, line_no, "missing-assertion"))
     for index, line in enumerate(lines, 1):
         stripped = line.lstrip()
